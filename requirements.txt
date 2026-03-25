@@ -1,0 +1,6 @@
+flask
+SpeechRecognition
+deep-translator
+gTTS
+pydub
+moviepy

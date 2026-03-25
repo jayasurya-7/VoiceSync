@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI AutoDub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Animated background canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Floating orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <div class="header-badge">SYSTEM ONLINE</div>
+      <h1 class="title-glow">
+        <span class="title-ai">AI</span>
+        <span class="title-auto">AUTO</span>
+        <span class="title-dub">DUB</span>
+      </h1>
+      <p class="subtitle">Neural Voice Translation Engine &mdash; Local Instance</p>
+      <div class="header-line"></div>
+    </header>
+
+    <!-- STEP 1: SELECT VIDEOS -->
+    <section class="card" id="input-section">
+      <div class="card-label">STEP 01</div>
+      <h2><span class="step-icon">&#9656;</span> Load Media Files</h2>
+
+      <div class="drop-zone" id="drop-zone">
+        <div class="drop-zone-inner">
+          <div class="drop-icon">&#9654;</div>
+          <div class="drop-text">Drop videos here or choose below</div>
+          <div class="drop-hint">MP4 &bull; MKV &bull; AVI &bull; MOV &bull; WEBM</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-cyber" onclick="document.getElementById('file-input').click()">
+          <span class="btn-icon">&#9645;</span> Select File(s)
+        </button>
+        <button class="btn btn-cyber" onclick="document.getElementById('folder-input').click()">
+          <span class="btn-icon">&#9636;</span> Select Folder
+        </button>
+        <input id="file-input" type="file" accept="video/*" multiple hidden />
+        <input id="folder-input" type="file" webkitdirectory multiple hidden />
+      </div>
+
+      <div id="file-list" class="file-list"></div>
+    </section>
+
+    <!-- STEP 2: LANGUAGES -->
+    <section class="card" id="lang-section">
+      <div class="card-label">STEP 02</div>
+      <h2><span class="step-icon">&#9656;</span> Target Languages</h2>
+
+      <div class="lang-search-wrap">
+        <svg class="search-svg" viewBox="0 0 20 20" fill="none">
+          <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input id="lang-search" type="text" placeholder="Search languages — Hindi, Tamil, French..." autocomplete="off" />
+      </div>
+
+      <div id="lang-grid"></div>
+
+      <div class="lang-actions">
+        <button class="btn btn-ghost" onclick="selectAllLangs()">&#10003; All</button>
+        <button class="btn btn-ghost" onclick="clearAllLangs()">&#10005; Clear</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: OUTPUT -->
+    <section class="card" id="output-section">
+      <div class="card-label">STEP 03</div>
+      <h2><span class="step-icon">&#9656;</span> Output Directory</h2>
+      <div class="input-row">
+        <div class="text-input-wrap">
+          <span class="input-prefix">./</span>
+          <input id="output-dir" type="text" value="dubbed_output" placeholder="dubbed_output" />
+        </div>
+        <span class="hint">Relative to app root</span>
+      </div>
+    </section>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+      <button class="btn btn-primary" id="start-btn" onclick="startDubbing()">
+        <span class="btn-pulse"></span>
+        <span class="btn-icon">&#9654;</span> INITIALIZE DUB
+      </button>
+      <button class="btn btn-danger" id="cancel-btn" onclick="cancelDubbing()" disabled>
+        <span class="btn-icon">&#9632;</span> ABORT
+      </button>
+    </div>
+
+    <!-- PROGRESS -->
+    <section class="card" id="progress-section" style="display:none">
+      <div class="card-label">PROCESSING</div>
+      <h2><span class="step-icon">&#9656;</span> Mission Progress</h2>
+
+      <div class="overall-progress">
+        <span class="overall-label">OVERALL</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="overall-bar" style="width:0%">
+            <div class="progress-shimmer"></div>
+          </div>
+        </div>
+        <span id="overall-pct" class="pct-label">0%</span>
+      </div>
+
+      <div id="job-list" class="job-list"></div>
+    </section>
+
+    <!-- LOG -->
+    <section class="card" id="log-section">
+      <div class="card-label">SYSTEM LOG</div>
+      <h2><span class="step-icon">&#9656;</span> Console Output</h2>
+      <div id="log" class="log">
+        <div class="log-line log-info">[SYSTEM] AutoDub engine ready. Awaiting input...</div>
+      </div>
+    </section>
+
+  </div><!-- /container -->
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/bg.js"></script>
+</body>
+</html>
